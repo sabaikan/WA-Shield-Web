@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  serverExternalPackages: ['jimp', 'tesseract.js', 'adm-zip', 'adbkit-apkreader']
 };
 
 export default nextConfig;

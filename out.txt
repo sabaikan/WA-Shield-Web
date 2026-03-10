@@ -1,0 +1,32 @@
+C:\laragon\www\wa-shield-web\node_modules\@prisma\client\src\runtime\RequestHandler.ts:242
+      throw new PrismaClientInitializationError(message, this.client._clientVersion)
+            ^
+
+
+PrismaClientInitializationError: 
+Invalid `prisma.officialNumber.count()` invocation in
+C:\laragon\www\wa-shield-web\check_db.ts:6:47
+
+  3 const prisma = new PrismaClient();
+  4 
+  5 async function check() {
+→ 6     const count = await prisma.officialNumber.count(
+error: Environment variable not found: DATABASE_URL.
+  -->  schema.prisma:14
+   | 
+13 |   provider = "postgresql"
+14 |   url      = env("DATABASE_URL")
+   | 
+
+Validation Error Count: 1
+    at ei.handleRequestError (C:\laragon\www\wa-shield-web\node_modules\@prisma\client\src\runtime\RequestHandler.ts:242:13)
+    at ei.handleAndLogRequestError (C:\laragon\www\wa-shield-web\node_modules\@prisma\client\src\runtime\RequestHandler.ts:174:12)
+    at ei.request (C:\laragon\www\wa-shield-web\node_modules\@prisma\client\src\runtime\RequestHandler.ts:143:12)
+    at async a (C:\laragon\www\wa-shield-web\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:833:24)
+    at async check (C:\laragon\www\wa-shield-web\check_db.ts:6:19) {
+  clientVersion: '6.19.2',
+  errorCode: undefined,
+  retryable: undefined
+}
+
+Node.js v23.9.0

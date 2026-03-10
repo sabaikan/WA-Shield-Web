@@ -1,0 +1,76 @@
+﻿
+> wa-shield-web@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 4.4s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+node.exe : Error: 
+@prisma/client did not 
+initialize yet. Please 
+run "prisma generate" 
+and try to import it 
+again.
+At C:\Program Files\nod
+ejs\npm.ps1:29 char:3
++   & $NODE_EXE 
+$NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Error: @prism   
+ a/...mport it agai    
+n.:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+    at module 
+evaluation (C:\laragon\
+www\wa-shield-web\.next
+\server\chunks\[root-of
+-the-server]__a02735be.
+_.js:1:1407)
+    at 
+instantiateModule (C:\l
+aragon\www\wa-shield-we
+b\.next\server\chunks\[
+turbopack]_runtime.js:7
+40:9)
+    at instantiateRunti
+meModule (C:\laragon\ww
+w\wa-shield-web\.next\s
+erver\chunks\[turbopack
+]_runtime.js:768:12)
+    at getOrInstantiate
+RuntimeModule (C:\larag
+on\www\wa-shield-web\.n
+ext\server\chunks\[turb
+opack]_runtime.js:781:1
+2)
+    at Object.m (C:\lar
+agon\www\wa-shield-web\
+.next\server\chunks\[tu
+rbopack]_runtime.js:790
+:18)
+    at 
+Object.<anonymous> (C:\
+laragon\www\wa-shield-w
+eb\.next\server\app\api
+\official-numbers\route
+.js:5:3)
+
+> Build error occurred
+Error: Failed to 
+collect page data for 
+/api/official-numbers
+    at ignore-listed 
+frames {
+  type: 'Error'
+}

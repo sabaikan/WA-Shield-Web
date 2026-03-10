@@ -5,11 +5,77 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model Report {
+  id             String   @id @default(uuid())
+  callerNumber   String   @map("caller_number") // Nomor yang dilaporkan
+  description    String   @db.Text
+  category       String   @default("PENIPUAN") // e.g PENIPUAN, SPAM, JUDOL
+  upvotes        Int      @default(0)
+  reporterIp     String?  @map("reporter_ip") // Opsional untuk rate limit / anti spam
+  createdAt      DateTime @default(now()) @map("created_at")
+  status         ReportStatus @default(APPROVED)
+  reviewedById   String?  @map("reviewed_by_id")
+  reviewedAt     DateTime? @map("reviewed_at")
+
+  reviewedBy     User?    @relation("ReportReviewer", fields: [reviewedById], references: [id])
+
+  @@map("reports")
+}
+
+enum Role {
+  SUPER_ADMIN
+  MODERATOR
+  USER
+}
+
+enum ReportStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  reviewedReports Report[] @relation("ReportReviewer")
+  logs            SystemLog[]
+
+  @@map("users")
+}
+
+model SystemLog {
+  id        String   @id @default(uuid())
+  action    String
+  targetId  String?  @map("target_id")
+  userId    String?  @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User?    @relation(fields: [userId], references: [id])
+
+  @@map("system_logs")
+}
+
+model OfficialNumber {
+  id            String   @id @default(uuid())
+  entityName    String   @map("entity_name") // e.g Bank BCA, Polisi, dll
+  phoneNumber   String   @map("phone_number") @unique
+  category      String   // e.g BANK, GOVERNMENT, E-COMMERCE
+  verified      Boolean  @default(true)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("official_numbers")
 }

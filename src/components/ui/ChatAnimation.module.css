@@ -1,0 +1,140 @@
+/* src/components/ui/ChatAnimation.module.css */
+.chat_wrap {
+    background: #efe7dd url("/wa_bg.jpg") center/cover;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 12px;
+    height: 530px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat_main {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.chat_input_wrap {
+    width: 100%;
+    background: transparent;
+    padding: 10px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat_input_pill {
+    flex-grow: 1;
+    background: #fff;
+    border-radius: 24px;
+    padding: 10px 20px;
+    height: min-content;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.chat_input_wrap_closed .chat_input_pill {
+    background: #f0f0f0;
+    color: #999;
+}
+
+.chat_input_pill span {
+    font-size: 15px;
+    white-space: pre-wrap;
+    color: #333;
+    line-height: 20px;
+}
+
+.chat_input_wrap_closed span {
+    color: #999;
+}
+
+.chat_row {
+    position: relative;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat_me {
+    align-items: flex-end;
+}
+
+.chat_other {
+    align-items: flex-start;
+}
+
+.chat_text_main {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+    max-width: 85%;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    animation: popIn 0.3s ease-out forwards;
+}
+
+.chat_me .chat_text_main {
+    background: #dcf8c6;
+    border-top-right-radius: 0;
+}
+
+.chat_other .chat_text_main {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-top-left-radius: 0;
+}
+
+.typing_gif {
+    margin-bottom: 15px;
+    animation: popIn 0.3s ease-out forwards;
+}
+
+.typing_gif img {
+    height: 25px;
+    background: #fff;
+    padding: 5px 10px;
+    border-radius: 15px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+        transform-origin: top;
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        transform-origin: top;
+    }
+}
+
+.typed_cursor {
+    opacity: 1;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

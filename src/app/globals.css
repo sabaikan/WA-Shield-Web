@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #10b981;
+  /* Green Emerald */
+  --color-primary-dark: #059669;
+  --color-danger: #ef4444;
+  --color-danger-dark: #dc2626;
+  --color-bg-base: #f8fafc;
+  --color-bg-panel: #ffffff;
+  --color-bg-panel-border: #e2e8f0;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-bg-base);
+  --foreground: var(--color-text-main);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utils (Light Mode) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Neon Glows (Soft Shadows for Light Mode) */
+.neon-glow-primary {
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.2), 0 0 5px rgba(16, 185, 129, 0.1);
+}
+
+.neon-glow-danger {
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.2), 0 0 5px rgba(239, 68, 68, 0.1);
+}
+
+.neon-text-primary {
+  text-shadow: 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+/* Grid Background */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
